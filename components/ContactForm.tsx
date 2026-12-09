@@ -19,7 +19,8 @@ export function ContactForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(values),
       });
-      if (!response.ok) throw new Error("Contact request failed.");
+      const result = (await response.json().catch(() => null)) as { ok?: boolean } | null;
+      if (!response.ok || !result?.ok) throw new Error("Contact request failed.");
       setStatus("Thanks! Your message has been received.");
       form.reset();
     } catch {

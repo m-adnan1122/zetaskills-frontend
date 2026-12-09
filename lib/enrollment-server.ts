@@ -8,7 +8,18 @@ const globalDb = globalThis as typeof globalThis & { enrollmentPool?: Pool };
 
 export function db(): Pool {
   if (!process.env.DATABASE_URL) throw new Error("Database is not configured");
-  if (!globalDb.enrollmentPool) globalDb.enrollmentPool = new Pool({ connectionString: process.env.DATABASE_URL, max: 2, connectionTimeoutMillis: 10000, idleTimeoutMillis: 20000, query_timeout: 10000 });
+  const connectionString = process.env.DATABASE_URL;
+  const ssl = connectionString.includes("supabase") ? { rejectUnauthorized: false as const } : undefined;
+  if (!globalDb.enrollmentPool) {
+    globalDb.enrollmentPool = new Pool({
+      connectionString,
+      ssl,
+      max: 2,
+      connectionTimeoutMillis: 10000,
+      idleTimeoutMillis: 20000,
+      query_timeout: 10000,
+    });
+  }
   return globalDb.enrollmentPool;
 }
 

@@ -1,9 +1,9 @@
 import { CountUp } from "@/components/motion/CountUp";
 
 const stats = [
-  { target: 21, suffix: "+", label: "Courses" },
+  { target: 41, suffix: "+", label: "Courses" },
   { target: 500, suffix: "+", label: "Graduates" },
-  { target: 4, suffix: " Years", label: "AR Swift Experience" },
+  { target: 7, suffix: " Years", label: "AR Swift Experience" },
   { target: 100, suffix: "%", label: "Practical Training" },
 ];
 
